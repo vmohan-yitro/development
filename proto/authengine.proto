@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package tx_auth_engine;
+
+service AuthEngineService {
+    rpc authorizeTransaction(AuthRequest) returns (AuthResponse);
+}
+
+message AuthRequest {
+    string id = 1;
+    TxData data = 2;
+    double score = 3;
+    Review review = 4;
+    string createdAt = 5;
+    ScoringResult scoringResult = 6;
+}
+
+message TxData {
+    string txnId = 1;
+    string txnDate = 2;
+}
+
+message Review {
+    string reviewId = 1;
+    string createDate = 2;
+    string reviewDate = 3;
+    optional ReviewResult reviewResult = 4;          
+    string reviewStatus = 5;
+    bool confirmed = 6; 
+}
+
+message ReviewResult {
+    string reviewAnswer = 1;
+    string reviewRejectType = 2;
+}
+
+message ScoringResult {
+    double score = 1;
+    double dryScore = 2;
+    repeated MatchedRule matchedRules = 3;
+    repeated FailedRule failedRules = 4;
+    string action = 5;
+    int32 ruleCnt = 6;
+}
+
+message MatchedRule {
+    string id = 1;
+    string name = 2;
+    int32 revision = 3;
+    string title = 4;
+    double score = 5;
+    bool dryRun = 6;
+    string action = 7;
+}
+
+message FailedRule {
+    string id = 1;
+    string name = 2;
+    int32 revision = 3;
+    string title = 4;
+    double score = 5;
+    bool dryRun = 6;
+    string action = 7;
+}
+
+message AuthResponse {
+    string txStatus = 1; 
+    string txStatusMessage = 2;
+    int32 txStatusCode = 3;
+    string txnId = 4;
+    Review reviewFromTransactionOrchestrator = 5;
+    MatchedRule matchedRuleFromTransactionOrchestrator = 6;
+}
